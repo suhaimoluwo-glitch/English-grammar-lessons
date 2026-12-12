@@ -1,79 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>English Grammar Lessons</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Lessons</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101321;color:white;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#171c30;border-bottom:1px solid #303750}
+.logo{font-size:21px;font-weight:bold;color:#8d9cff}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:65px 20px 35px;background:linear-gradient(130deg,#202b55,#15182c)}
+.hero h1{font-size:42px;margin:10px}
+.hero span{color:#8798ff}
+.hero p{color:#c1c7dd}
+.container{max-width:1050px;margin:auto;padding:25px 18px}
+.panel{background:#1a2035;border:1px solid #303954;border-radius:15px;padding:22px;margin-bottom:22px}
+h2{margin-top:0}
+label{display:block;margin:15px 0 7px;color:#cbd2ed}
+input,select,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid #424d70;background:#111729;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{background:#6679ed;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:14px}
+button:hover{background:#8290ff}
+.secondary{background:#303b60}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.output{background:#111729;border:1px solid #303954;border-radius:10px;padding:18px;margin-top:15px;line-height:1.7;white-space:pre-wrap}
+.scene{background:#252e4b;padding:15px;border-radius:10px;margin:12px 0}
+.small{color:#aeb8d6;font-size:13px}
+footer{text-align:center;color:#929bb7;padding:30px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}nav{display:none}}
+</style>
 </head>
 <body>
 
 <header>
-  <a class="logo" href="#">EGL <span>English Grammar Lessons</span></a>
-  <nav>
-    <a href="#lessons">Lessons</a>
-    <a href="#practice">Practice</a>
-    <a href="#progress">My Progress</a>
-  </nav>
+<div class="logo">English Grammar Lessons</div>
+<nav>
+<a href="#creator">Creator</a>
+<a href="#characters">Characters</a>
+<a href="#scenes">Scenes</a>
+</nav>
 </header>
 
 <section class="hero">
-  <div>
-    <p class="tag">LEARN • PRACTICE • IMPROVE</p>
-    <h1>Make grammar <span>make sense.</span></h1>
-    <p>Learn English grammar with easy lessons, helpful examples, and interactive quizzes.</p>
-    <a class="button" href="#lessons">Explore Lessons</a>
-    <a class="button secondary" href="#practice">Take a Quiz</a>
-  </div>
-  <div class="hero-card">
-    <div class="book">📚</div>
-    <h2>Grammar made simple.</h2>
-    <p>One lesson at a time.</p>
-  </div>
+<h1>Make your next <span>Roblox video.</span></h1>
+<p>Create story ideas, scripts, characters, scenes, and voiceovers.</p>
 </section>
 
-<section class="stats">
-  <div><strong>8</strong><p>Grammar lessons</p></div>
-  <div><strong>5</strong><p>Quiz questions</p></div>
-  <div><strong id="completed">0</strong><p>Completed lessons</p></div>
+<main class="container">
+
+<section class="panel" id="creator">
+<h2>🎬 Roblox Story Generator</h2>
+<p class="small">Create a story for your next Roblox-inspired video.</p>
+
+<label>Video title or idea</label>
+<input id="idea" placeholder="Example: In This World, Everyone Has A Secret">
+
+<div class="grid">
+<div>
+<label>Story type</label>
+<select id="genre">
+<option>In This World</option>
+<option>School Story</option>
+<option>Survival Adventure</option>
+<option>Funny Story</option>
+<option>Mystery</option>
+<option>Rich vs Poor</option>
+<option>Friendship Story</option>
+<option>Unexpected Twist</option>
+</select>
+</div>
+<div>
+<label>Video length</label>
+<select id="length">
+<option value="3">30 seconds</option>
+<option value="5">1 minute</option>
+<option value="8">2 minutes</option>
+<option value="12">3 minutes</option>
+</select>
+</div>
+</div>
+
+<label>Main character</label>
+<input id="mainCharacter" placeholder="Example: Alex, a new student">
+
+<label>What should happen?</label>
+<textarea id="plot" placeholder="Describe your story idea, or leave this blank and let the generator create one."></textarea>
+
+<button onclick="generateStory()">Generate My Story</button>
+<button class="secondary" onclick="clearStory()">Clear</button>
+
+<div id="storyOutput" class="output">Your generated story will appear here.</div>
+<button onclick="copyStory()">Copy Story</button>
+<button class="secondary" onclick="downloadStory()">Download Story</button>
 </section>
 
-<section id="lessons" class="section">
-  <p class="tag">LEARNING LIBRARY</p>
-  <h2>Grammar Lessons</h2>
-  <p>Choose a topic to get started.</p>
-  <div id="lessonGrid" class="grid"></div>
+<section class="panel" id="characters">
+<h2>🧍 Character Creator</h2>
+<div class="grid">
+<div>
+<label>Character name</label>
+<input id="characterName" placeholder="Character name">
+</div>
+<div>
+<label>Character role</label>
+<select id="characterRole">
+<option>Main character</option>
+<option>Best friend</option>
+<option>Villain</option>
+<option>Teacher</option>
+<option>Parent</option>
+<option>Side character</option>
+</select>
+</div>
+<div>
+<label>Clothing style</label>
+<select id="clothes">
+<option>Casual</option>
+<option>School outfit</option>
+<option>Sporty</option>
+<option>Formal</option>
+<option>Fantasy outfit</option>
+</select>
+</div>
+<div>
+<label>Personality</label>
+<select id="personality">
+<option>Funny</option>
+<option>Confident</option>
+<option>Shy</option>
+<option>Mysterious</option>
+<option>Friendly</option>
+<option>Ambitious</option>
+</select>
+</div>
+</div>
+<button onclick="createCharacter()">Create Character</button>
+<div id="characterOutput" class="output">Your characters will appear here.</div>
+<button onclick="copyCharacters()">Copy Characters</button>
 </section>
 
-<section id="lessonDetail" class="detail hidden"></section>
-
-<section id="practice" class="practice">
-  <p class="tag">TEST YOUR KNOWLEDGE</p>
-  <h2>Grammar Practice</h2>
-  <p>Try a five-question grammar quiz.</p>
-  <button class="button" onclick="startQuiz()">Start Quiz</button>
-  <div id="quizBox" class="quiz">
-    <h3>Ready to practice?</h3>
-    <p>Your score will appear here.</p>
-  </div>
+<section class="panel" id="scenes">
+<h2>🎥 Scene Planner</h2>
+<p class="small">Turn your story into scenes you can create in your video editor.</p>
+<label>Describe a scene</label>
+<textarea id="sceneIdea" placeholder="Example: A student walks into a crowded school hallway."></textarea>
+<label>Camera angle</label>
+<select id="camera">
+<option>Wide shot</option>
+<option>Close-up</option>
+<option>Over-the-shoulder</option>
+<option>Side view</option>
+<option>Bird's-eye view</option>
+</select>
+<button onclick="createScene()">Add Scene</button>
+<div id="sceneOutput"></div>
+<button class="secondary" onclick="copyScenes()">Copy All Scenes</button>
 </section>
 
-<section id="progress" class="section">
-  <p class="tag">YOUR LEARNING JOURNEY</p>
-  <h2>My Progress</h2>
-  <div class="progress">
-    <h3 id="progressCount">0 of 8 lessons completed</h3>
-    <div class="bar"><div id="progressFill"></div></div>
-    <p id="progressMessage">Start a lesson to track your progress!</p>
-    <button class="secondary-button" onclick="resetProgress()">Reset Progress</button>
-  </div>
+<section class="panel">
+<h2>🎙️ Voiceover Writer</h2>
+<label>What should the narrator say?</label>
+<textarea id="voiceIdea" placeholder="Describe what happens in the video."></textarea>
+<button onclick="makeVoiceover()">Write Voiceover</button>
+<div id="voiceOutput" class="output">Your narration will appear here.</div>
+<button onclick="copyVoice()">Copy Voiceover</button>
 </section>
+
+<section class="panel">
+<h2>📱 Video Titles and Captions</h2>
+<label>Video topic</label>
+<input id="captionIdea" placeholder="Example: The New Kid At School">
+<button onclick="makeCaptions()">Generate Titles and Captions</button>
+<div id="captionOutput" class="output"></div>
+<button onclick="copyCaptions()">Copy Results</button>
+</section>
+
+</main>
 
 <footer>
-  <h3>English Grammar Lessons</h3>
-  <p>Small lessons. Stronger writing.</p>
+English Grammar Lessons · Roblox Video Creator
 </footer>
 
-<script src="app.js"></script>
+<script>
+let storyText="";
+let characters=[];
+let scenes=[];
+
+function generateStory(){
+const idea=document.getElementById("idea").value.trim();
+const genre=document.getElementById("genre").value;
+const length=document.getElementById("length").value;
+const character=document.getElementById("mainCharacter").value.trim()||"Alex";
+const plot=document.getElementById("plot").value.trim();
+
+const topic=idea||"The Secret Nobody Knew";
+const problem=plot||"A strange event changes everything, and the main character must figure out what is happening.";
+const beats=[
+"At first, everything seems normal.",
+"Then something unexpected happens.",
+"Nobody knows who is responsible.",
+"The main character discovers an important clue.",
+"A surprising secret is revealed.",
+"The story ends with a twist that nobody expected."
+];
+
+storyText="TITLE: "+topic+"\n";
+storyText+="GENRE: "+genre+"\n";
+storyText+="LENGTH: "+length+" scenes\n\n";
+storyText+="MAIN CHARACTER: "+character+"\n\n";
+storyText+="STORY IDEA:\n"+problem+"\n\n";
+storyText+="VIDEO SCRIPT:\n";
+
+beats.slice(0,Number(length)).forEach((beat,i)=>{
+storyText+="SCENE "+(i+1)+": "+beat+"\n";
+storyText+="NARRATOR: "+character+" never expected this day to turn out this way. "+problem+"\n";
+storyText+="VISUAL: Roblox-inspired blocky characters acting out the scene in a game-style world.\n\n";
+});
+
+document.getElementById("storyOutput").textContent=storyText;
+}
+
+function clearStory(){
+["idea","mainCharacter","plot"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("storyOutput").textContent="Your generated story will appear here.";
+storyText="";
+}
+
+function createCharacter(){
+const name=document.getElementById("characterName").value.trim()||"Unnamed Character";
+const role=document.getElementById("characterRole").value;
+const clothes=document.getElementById("clothes").value;
+const personality=document.getElementById("personality").value;
+const character=name+" — "+role+". Outfit: "+clothes+". Personality: "+personality+".";
+characters.push(character);
+document.getElementById("characterOutput").textContent=characters.join("\n\n");
+}
+
+function createScene(){
+const idea=document.getElementById("sceneIdea").value.trim();
+if(!idea){alert("Describe your scene first.");return;}
+const camera=document.getElementById("camera").value;
+scenes.push("SCENE "+(scenes.length+1)+"\nVisual: "+idea+"\nCamera: "+camera+"\nStyle: Roblox-inspired 3D game animation.");
+document.getElementById("sceneOutput").innerHTML="";
+scenes.forEach(scene=>{
+const div=document.createElement("div");
+div.className="scene";
+div.textContent=scene;
+document.getElementById("sceneOutput").appendChild(div);
+});
+document.getElementById("sceneIdea").value="";
+}
+
+function makeVoiceover(){
+const idea=document.getElementById("voiceIdea").value.trim();
+if(!idea){alert("Enter a scene or story first.");return;}
+document.getElementById("voiceOutput").textContent=
+"VOICEOVER SCRIPT:\n\n"+idea+"\n\n"+
+"But everything was about to change. What happens next is something nobody could have predicted...";
+}
+
+function makeCaptions(){
+const topic=document.getElementById("captionIdea").value.trim()||"My Roblox Story";
+document.getElementById("captionOutput").textContent=
+"VIDEO TITLE IDEAS:\n"+
+"1. "+topic+"...\n"+
+"2. Nobody Expected This To Happen!\n"+
+"3. The Secret That Changed Everything\n\n"+
+"CAPTION IDEAS:\n"+
+"Watch until the end to see what happens!\n"+
+"What would YOU do in this situation?\n"+
+"Part 2 coming soon!";
+}
+
+function copyText(text){
+if(!text){alert("Create something first.");return;}
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
+}else{
+const box=document.createElement("textarea");
+box.value=text;
+document.body.appendChild(box);
+box.select();
+document.execCommand("copy");
+box.remove();
+alert("Copied!");
+}
+}
+
+function copyStory(){copyText(storyText);}
+function copyCharacters(){copyText(characters.join("\n\n"));}
+function copyScenes(){copyText(scenes.join("\n\n"));}
+function copyVoice(){copyText(document.getElementById("voiceOutput").textContent);}
+function copyCaptions(){copyText(document.getElementById("captionOutput").textContent);}
+
+function downloadStory(){
+if(!storyText){alert("Generate a story first.");return;}
+const file=new Blob([storyText],{type:"text/plain"});
+const url=URL.createObjectURL(file);
+const a=document.createElement("a");
+a.href=url;
+a.download="roblox-video-story.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+</script>
 </body>
 </html>
