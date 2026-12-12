@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Grammar Lessons</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">EGL <span>English Grammar Lessons</span></a>
+  <nav>
+    <a href="#lessons">Lessons</a>
+    <a href="#practice">Practice</a>
+    <a href="#progress">My Progress</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="tag">LEARN • PRACTICE • IMPROVE</p>
+    <h1>Make grammar <span>make sense.</span></h1>
+    <p>Learn English grammar with easy lessons, helpful examples, and interactive quizzes.</p>
+    <a class="button" href="#lessons">Explore Lessons</a>
+    <a class="button secondary" href="#practice">Take a Quiz</a>
+  </div>
+  <div class="hero-card">
+    <div class="book">📚</div>
+    <h2>Grammar made simple.</h2>
+    <p>One lesson at a time.</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>8</strong><p>Grammar lessons</p></div>
+  <div><strong>5</strong><p>Quiz questions</p></div>
+  <div><strong id="completed">0</strong><p>Completed lessons</p></div>
+</section>
+
+<section id="lessons" class="section">
+  <p class="tag">LEARNING LIBRARY</p>
+  <h2>Grammar Lessons</h2>
+  <p>Choose a topic to get started.</p>
+  <div id="lessonGrid" class="grid"></div>
+</section>
+
+<section id="lessonDetail" class="detail hidden"></section>
+
+<section id="practice" class="practice">
+  <p class="tag">TEST YOUR KNOWLEDGE</p>
+  <h2>Grammar Practice</h2>
+  <p>Try a five-question grammar quiz.</p>
+  <button class="button" onclick="startQuiz()">Start Quiz</button>
+  <div id="quizBox" class="quiz">
+    <h3>Ready to practice?</h3>
+    <p>Your score will appear here.</p>
+  </div>
+</section>
+
+<section id="progress" class="section">
+  <p class="tag">YOUR LEARNING JOURNEY</p>
+  <h2>My Progress</h2>
+  <div class="progress">
+    <h3 id="progressCount">0 of 8 lessons completed</h3>
+    <div class="bar"><div id="progressFill"></div></div>
+    <p id="progressMessage">Start a lesson to track your progress!</p>
+    <button class="secondary-button" onclick="resetProgress()">Reset Progress</button>
+  </div>
+</section>
+
+<footer>
+  <h3>English Grammar Lessons</h3>
+  <p>Small lessons. Stronger writing.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
